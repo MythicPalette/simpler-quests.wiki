@@ -2,7 +2,7 @@
 The SimplerQuests API should be relatively easy to use, granting near direct access to some basic functions of the module. All API functions work the same way regardless of the dock style of the tracker.
 
 # Accessing the API.
-The API is accessed by the command `window.simplerQuests`. The `window.simplerQuests` object has several sub-objects that categorize the exposed functions to make it easier to interact with.
+The API is accessed by the command `simplerQuests`. The `simplerQuests` object has several sub-objects that categorize the exposed functions to make it easier to interact with.
 
 ## .tracker
 The .tracker object has three functions that are useable by everyone.
@@ -63,12 +63,12 @@ The objective data model is defined as so:
 `subs` A list of objective objects. This is the list of sub-objectives.
 
 # Examples
-`window.simplerQuests.tracker.toggle()` Toggles the tracker window.
+`simplerQuests.tracker.toggle()` Toggles the tracker window.
 
-`window.simplerQuests.quests.create()` Creates a quest with all default values.
+`simplerQuests.quests.create()` Creates a quest with all default values.
 
 ```js
-window.simplerQuests.quests.create({
+simplerQuests.quests.create({
   title: "My Exciting Quest",
   id: "my-exciting-quest",
   objectives: [
@@ -81,12 +81,12 @@ window.simplerQuests.quests.create({
 This will create a quest named "My Exciting Quest" with the id "my-exciting-quest" with three objectives, one of which is a secret.
 
 To delete the quest with the id "my-exciting-quest" we can use:
-`window.simplerQuests.quests.remove("my-exciting-quest");`
+`simplerQuests.quests.remove("my-exciting-quest");`
 
 As a more advanced example:
 ```js
 // Get the quest from the database.
-let quest = window.simplerQuests.quests.get("my-exciting-quest");
+let quest = simplerQuests.quests.get("my-exciting-quest");
 
 // You can update anything except the ID. Changing the ID
 // will require the quest be saved as an entirely new one.
@@ -98,5 +98,5 @@ quest.visible = true;
 quest.objectives.forEach(o => o.text = o.text.replace("Mysterious Man", "Briff'naer"));
 
 // Don't forget to update the database.
-window.simplerQuests.quests.update(quest);
+simplerQuests.quests.update(quest);
 ```
